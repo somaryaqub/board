@@ -3787,7 +3787,7 @@ function show(p){
   $('#prog').style.width=(i/(pages.length-1)*100)+'%';
   [['#prev',pages[i-1],'← Previous'],['#next',pages[i+1],i?'Next →':'Start reading →']].forEach(([s,q,l])=>{
     const a=$(s); a.hidden=!q; if(q){a.href='#'+q.id;a.innerHTML='<small>'+l+'</small>'+esc(title(q))}});
-  $('.licence').classList.toggle('show',i===0||i===pages.length-1);
+  $('.licence').classList.toggle('show',i===pages.length-1);
   links.forEach(a=>a.classList.remove('cur'));
   let cur_link=null; for(const [id,a] of links){const el=document.getElementById(id);if(el&&p.contains(el)){cur_link=a;break}}
   if(!cur_link) for(let k=i;k>0&&!cur_link&&pages[k].dataset.part===p.dataset.part;k--) for(const [id,a] of links){const el=document.getElementById(id);if(el&&pages[k].contains(el))cur_link=a}
